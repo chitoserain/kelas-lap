@@ -1,0 +1,28 @@
+BEGIN
+
+    FUNCTION hitung_belanja()
+
+        INPUT harga
+
+        IF harga > 200000 THEN
+            diskon = 0.15
+        ELSE IF harga > 100000 THEN
+            diskon = 0.10
+        ELSE
+            diskon = 0
+        END IF
+
+        potongan = harga * diskon
+        harga_diskon = harga - potongan
+
+        ppn = harga_diskon * 0.11
+
+        total_bayar = harga_diskon + ppn
+
+        OUTPUT total_bayar
+
+    END FUNCTION
+
+    CALL hitung_belanja()
+
+END
